@@ -29,6 +29,9 @@ export default function RootLayout({
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
+	// Skip WhopApp if app ID is not set (e.g., for preview routes)
+	const hasWhopAppId = !!process.env.NEXT_PUBLIC_WHOP_APP_ID;
+	
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<head>
@@ -37,9 +40,13 @@ export default function RootLayout({
 				<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
 			</head>
 			<body>
-				<WhopApp accentColor="blue" appearance="inherit">
-					{children}
-				</WhopApp>
+				{hasWhopAppId ? (
+					<WhopApp accentColor="blue" appearance="inherit">
+						{children}
+					</WhopApp>
+				) : (
+					children
+				)}
 			</body>
 		</html>
 	);

@@ -24,6 +24,10 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // Remotion configuration
+  // Note: For Vercel deployment, use Remotion Lambda instead of local rendering
+  // If self-hosting and not on Vercel, uncomment the following:
+  // serverExternalPackages: ['@remotion/renderer'],
 };
 
 export default withWhopAppConfig(nextConfig);
